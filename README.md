@@ -1,17 +1,36 @@
 # EventEditor
 
-EEGLAB plugin to rename, remove and add events (markers) of a **continuous**
-dataset in a scrolling window based on `eegplot`.
+**Click-to-edit events in the EEGLAB scroll view.**
+
+EventEditor is an [EEGLAB](https://eeglab.org) plugin to rename, remove and add
+events (markers) of a **continuous** dataset in a scrolling window based on
+`eegplot`. Every edit can also be scripted from the MATLAB command line.
+
+## Requirements
+
+- MATLAB
+- EEGLAB (developed with version 2026.1.0)
 
 ## Installation
 
-Copy the folder `EventEditor1.0` into the `plugins` folder of EEGLAB and restart
-EEGLAB. EEGLAB itself is not modified.
+The plugin goes into the `plugins` folder of EEGLAB, in a folder named
+`EventEditor1.0`. EEGLAB itself is not modified.
+
+**With git**, from the `plugins` folder:
+
+```
+git clone https://github.com/ymorishi/EventEditor.git EventEditor1.0
+```
+
+**Without git**, choose *Code > Download ZIP* on the GitHub page, unzip it into the
+`plugins` folder, and rename the folder `EventEditor-main` to `EventEditor1.0`.
+
+Then restart EEGLAB.
 
 ## Use
 
-Load a dataset and select **Plot > Edit events (scroll)**. The window is the
-usual `eegplot` window (without the tools to mark and reject data), with:
+Load a continuous dataset and select **Plot > Edit events (scroll)**. The window is
+the usual `eegplot` window (without the tools to mark and reject data), with:
 
 | Button | Function |
 |--------|----------|
@@ -36,9 +55,18 @@ EEG = pop_eventeditor(EEG, 'renameall', {'square' 'target'}, ...  % all events w
                            'add',       {1234 'artifact'});       % latency in data points
 ```
 
-See `help pop_eventeditor`.
+Edits are applied in the order in which they are given, so event numbers take the
+previous edits of the same call into account. See `help pop_eventeditor`.
 
 ## Notes
 
+- Only single, continuous datasets are supported, not epoched data or a STUDY.
 - Boundary events mark data discontinuities and cannot be edited.
 - `EEG.urevent` keeps the original names of renamed events, and removed events.
+
+## License
+
+EventEditor is released under the [MIT License](LICENSE). It is free to use, modify
+and share, and is provided "as is", without warranty of any kind.
+
+Copyright (c) 2026 Yosuke Morishima
